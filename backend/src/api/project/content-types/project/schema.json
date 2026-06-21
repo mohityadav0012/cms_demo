@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projects",
+  "info": {
+    "singularName": "project",
+    "pluralName": "projects",
+    "displayName": "Project"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "releaseDate": {
+      "type": "date",
+      "required": false,
+      "default": "2026-01-01"
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "genre": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::genre.genre",
+      "inversedBy": "projects"
+    },
+    "castAndcrew": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::creator.creator",
+      "mappedBy": "projects"
+    },
+    "pageBuilder": {
+      "type": "dynamiczone",
+      "components": [
+        "media-blocks.video-embed",
+        "media-blocks.rich-quote",
+        "media-blocks.gallery-grid"
+      ]
+    }
+  }
+}

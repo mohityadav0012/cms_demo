@@ -1,13 +1,23 @@
-node_modules
+node_modules/
+dist/
+build/
+.astro/
+.cache/
+coverage/
+
 .env
-dist
-build
-.cache
+.env.local
+.env.*
 
-backend/.strapi
-backend/node_modules
+backend/.strapi/
+backend/node_modules/
+backend/dist/
 
-frontend/node_modules
-frontend/dist
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
 
-.vscode
+.vscode/
+.idea/
+.DS_Store
+*.log

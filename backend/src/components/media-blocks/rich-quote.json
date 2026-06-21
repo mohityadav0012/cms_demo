@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_media_blocks_rich_quotes",
+  "info": {
+    "displayName": "rich-quote"
+  },
+  "options": {},
+  "attributes": {
+    "quoteText": {
+      "type": "text",
+      "required": true
+    },
+    "author": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

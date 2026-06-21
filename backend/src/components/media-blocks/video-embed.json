@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_media_blocks_video_embeds",
+  "info": {
+    "displayName": "video-embed"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Youtube",
+        "Vimeo"
+      ]
+    },
+    "embedId": {
+      "type": "string",
+      "required": true
+    },
+    "caption": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

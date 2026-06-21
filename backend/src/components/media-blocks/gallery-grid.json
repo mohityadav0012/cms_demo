@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_media_blocks_gallery_grids",
+  "info": {
+    "displayName": "gallery-grid"
+  },
+  "options": {},
+  "attributes": {
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "columns": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "config": {}
+}
