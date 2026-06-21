@@ -1,0 +1,141 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Container from "../../components/ui/Container.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import ProjectHero from "../../components/project/ProjectHero.astro";
+import ProjectGrid from "../../components/project/ProjectGrid.astro";
+import CreatorGrid from "../../components/creator/CreatorGrid.astro";
+import RichQuote from "../../components/blocks/RichQuoteBlock.astro";
+import GalleryGrid from "../../components/blocks/GalleryGridBlock.astro";
+import VideoEmbed from "../../components/blocks/VideoEmbedBlock.astro";
+import {
+  getProjectBySlug,
+  getProjects,
+} from "../../services/strapi";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const response = await getProjects();
+
+  return response.data.map((project) => ({
+    params: {
+      slug: project.slug,
+    },
+  }));
+}
+
+const slug = Astro.params.slug!;
+const project = await getProjectBySlug(slug);
+
+if (!project) {
+  return Astro.redirect("/projects");
+}
+
+const allProjects = (await getProjects()).data ?? [];
+const relatedProjects = allProjects
+  .filter(
+    (item) =>
+      item.slug !== project.slug &&
+      item.genre?.slug === project.genre?.slug
+  )
+  .slice(0, 5);
+const pageBlocks = project.pageBuilder ?? [];
+const videoBlocks = pageBlocks.filter(
+  (block) => block.__component === "media-blocks.video-embed"
+);
+const contentBlocks = pageBlocks.filter(
+  (block) => block.__component !== "media-blocks.video-embed"
+);
+const ogImage = getImageUrl(project.coverImage);
+---
+
+<MainLayout
+  title={project.title}
+  description={`${project.title}${project.genre?.name ? ` in ${project.genre.name}` : ""} on Cinematic Creator Hub.`}
+  image={ogImage}
+>
+  <ProjectHero project={project} />
+
+  <Container class="section-padding">
+    <div class="grid gap-10 lg:grid-cols-[1fr_360px]">
+      <section>
+        <SectionHeading
+          eyebrow="Story"
+          title="Project Details"
+          description="Rich CMS content rendered from Strapi dynamic zones."
+        />
+
+        <div class="space-y-8">
+          {
+            contentBlocks.length > 0 ? (
+              contentBlocks.map((block) => {
+                switch (block.__component) {
+                  case "media-blocks.rich-quote":
+                    return (
+                      <RichQuote
+                        quoteText={block.quoteText}
+                        author={block.author}
+                      />
+                    );
+
+                  case "media-blocks.gallery-grid":
+                    return <GalleryGrid columns={block.columns} images={block.images} />;
+
+                  default:
+                    return null;
+                }
+              })
+            ) : (
+              <div class="rounded-xl border border-white/10 bg-white/[0.03] p-6 text-gray-300">
+                More editorial content can be added from Strapi dynamic zones.
+              </div>
+            )
+          }
+        </div>
+      </section>
+
+      <aside>
+        <SectionHeading title="Creators" />
+        <CreatorGrid creators={project.castAndcrew ?? []} />
+      </aside>
+    </div>
+  </Container>
+
+  {
+    videoBlocks.length > 0 && (
+      <Container class="section-padding pt-0" id="trailer">
+        <SectionHeading
+          eyebrow="Media"
+          title="Trailer Section"
+          description="Video embeds are rendered as React islands for interaction."
+        />
+        <div class="grid gap-6 lg:grid-cols-2">
+          {videoBlocks.map((block) =>
+            block.__component === "media-blocks.video-embed" ? (
+              <VideoEmbed
+                platform={block.platform}
+                embedId={block.embedId}
+                caption={block.caption}
+              />
+            ) : null
+          )}
+        </div>
+      </Container>
+    )
+  }
+
+  <Container class="section-padding pt-0">
+    <SectionHeading
+      eyebrow="Related"
+      title="Related Projects"
+      description="More titles from the same genre."
+    />
+    <ProjectGrid
+      projects={relatedProjects}
+      emptyTitle="No related projects yet"
+      emptyDescription="Publish more projects in this genre to populate related recommendations."
+    />
+  </Container>
+</MainLayout>

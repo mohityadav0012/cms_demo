@@ -1,0 +1,74 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import Container from "../../components/ui/Container.astro";
+import Input from "../../components/ui/Input.astro";
+import ProjectGrid from "../../components/project/ProjectGrid.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import { getFilteredProjects, getGenres } from "../../services/strapi";
+
+const search =
+  Astro.url.searchParams.get("search") ?? "";
+const genre =
+  Astro.url.searchParams.get("genre") ?? "";
+
+const [projectResponse, genreResponse] =
+  await Promise.all([
+    getFilteredProjects(genre || undefined, search || undefined),
+    getGenres(),
+  ]);
+
+const projects = projectResponse.data ?? [];
+const genres = genreResponse.data ?? [];
+---
+
+<MainLayout
+  title="Projects"
+  description="Browse cinematic projects with searchable titles and genre filtering."
+>
+  <Container class="py-14 sm:py-20">
+    <SectionHeading
+      eyebrow="Catalog"
+      title="Projects"
+      description="Search the catalog or narrow the grid by genre."
+    />
+
+    <form
+      method="get"
+      class="mb-8 grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 md:grid-cols-[1fr_220px_auto]"
+    >
+      <Input
+        name="search"
+        value={search}
+        placeholder="Search projects"
+        label="Search"
+      />
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-gray-300">Genre</span>
+        <select
+          name="genre"
+          class="w-full rounded-lg border border-white/10 bg-[#121212] px-4 py-3 text-sm text-white outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30"
+        >
+          <option value="">All genres</option>
+          {
+            genres.map((item) => (
+              <option value={item.slug} selected={item.slug === genre}>
+                {item.name}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+      <div class="flex items-end gap-2">
+        <Button type="submit">Apply</Button>
+        <Button href="/projects" variant="secondary">Reset</Button>
+      </div>
+    </form>
+
+    <ProjectGrid
+      projects={projects}
+      emptyTitle="No matching projects"
+      emptyDescription="Adjust your search or clear the filters to see more titles."
+    />
+  </Container>
+</MainLayout>
