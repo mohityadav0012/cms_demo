@@ -1,0 +1,107 @@
+---
+import "../styles/global.css";
+
+import Footer from "../components/layout/Footer.astro";
+
+import Navbar from "../components/layout/Navbar.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string | null;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = "Cinematic Creator Hub built with Astro and Strapi",
+  image,
+  canonical = Astro.url.href,
+} = Astro.props;
+
+const siteTitle =
+  title.includes("Cinematic Creator Hub")
+    ? title
+    : `${title} | Cinematic Creator Hub`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>{siteTitle}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <link rel="canonical" href={canonical} />
+
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <!-- Open Graph -->
+
+    <meta
+      property="og:title"
+      content={siteTitle}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta property="og:url" content={canonical} />
+
+    {
+      image && (
+        <meta property="og:image" content={image} />
+      )
+    }
+
+    <!-- Twitter -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content={siteTitle}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    {
+      image && (
+        <meta name="twitter:image" content={image} />
+      )
+    }
+  </head>
+
+  <body class="bg-[#0B0B0B] text-white antialiased">
+    <Navbar />
+
+
+    <main class="min-h-screen">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

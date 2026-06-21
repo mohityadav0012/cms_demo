@@ -1,0 +1,48 @@
+---
+interface Props {
+  variant?: "default" | "featured" | "muted" | "outline";
+  href?: string;
+}
+
+const { variant = "default", href } = Astro.props;
+
+const variants = {
+  default: `
+    border
+    border-red-500/30
+    bg-red-500/10
+    text-red-400
+  `,
+
+  featured: `
+    bg-red-600
+    text-white
+  `,
+
+  muted: `
+    bg-white/10
+    text-gray-200
+  `,
+
+  outline: `
+    border
+    border-white/15
+    text-gray-300
+  `,
+};
+
+const classes = `
+  inline-flex
+  items-center
+  rounded-full
+  px-3
+  py-1
+  text-xs
+  font-medium
+  uppercase
+  tracking-wide
+  ${variants[variant]}
+`;
+---
+
+{href ? <a href={href} class={classes}><slot /></a> : <span class={classes}><slot /></span>}

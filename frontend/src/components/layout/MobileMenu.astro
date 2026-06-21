@@ -1,0 +1,70 @@
+---
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Genres", href: "/genres" },
+  { label: "Creators", href: "/creators" },
+  { label: "Explore", href: "/explore" },
+];
+---
+
+<details class="group relative md:hidden">
+  <summary
+    class="
+      flex
+      h-10
+      w-10
+      cursor-pointer
+      list-none
+      items-center
+      justify-center
+      rounded-lg
+      border
+      border-white/10
+      bg-white/5
+      text-white
+      transition
+      hover:bg-white/10
+    "
+    aria-label="Toggle navigation menu"
+  >
+    <span aria-hidden="true">☰</span>
+  </summary>
+
+  <div
+    class="
+      absolute
+      right-0
+      top-12
+      w-56
+      rounded-xl
+      border
+      border-white/10
+      bg-[#121212]
+      p-2
+      shadow-2xl
+    "
+  >
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="
+            block
+            rounded-lg
+            px-4
+            py-3
+            text-sm
+            font-medium
+            text-gray-300
+            transition
+            hover:bg-white/10
+            hover:text-white
+          "
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</details>

@@ -1,0 +1,75 @@
+---
+import Container from "../ui/Container.astro";
+---
+
+<footer
+  class="
+    mt-24
+    border-t
+    border-white/10
+    bg-[#080808]
+  "
+>
+  <Container>
+    <div
+      class="
+        flex
+        flex-col
+        gap-8
+        py-12
+        md:flex-row
+        md:items-center
+        md:justify-between
+      "
+    >
+      <div>
+        <h3
+          class="
+            text-lg
+            font-semibold
+            text-white
+          "
+        >
+          <span class="text-red-600">Cinematic</span> Creator Hub
+        </h3>
+
+        <p
+          class="
+            mt-2
+            text-sm
+            text-gray-400
+          "
+        >
+          Discover projects, creators, and cinematic stories.
+        </p>
+      </div>
+
+      <div
+        class="
+          flex
+          gap-6
+          text-sm
+          text-gray-400
+        "
+      >
+        <a class="transition hover:text-white" href="/projects">Projects</a>
+        <a class="transition hover:text-white" href="/genres">Genres</a>
+        <a class="transition hover:text-white" href="/creators">Creators</a>
+        <a class="transition hover:text-white" href="/explore">Explore</a>
+      </div>
+    </div>
+
+    <div
+      class="
+        border-t
+        border-white/10
+        py-4
+        text-center
+        text-sm
+        text-gray-500
+      "
+    >
+      © 2026 Cinematic Creator Hub
+    </div>
+  </Container>
+</footer>

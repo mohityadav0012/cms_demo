@@ -1,0 +1,80 @@
+---
+import Container from "../ui/Container.astro";
+import MobileMenu from "./MobileMenu.astro";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Genres", href: "/genres" },
+  { label: "Creators", href: "/creators" },
+  { label: "Explore", href: "/explore" },
+];
+---
+
+<header
+  class="
+    sticky
+    top-0
+    z-50
+    border-b
+    border-white/10
+    bg-black/85
+    backdrop-blur-md
+  "
+>
+  <Container>
+    <nav
+      class="
+        flex
+        h-16
+        items-center
+        justify-between
+      "
+    >
+      <!-- Logo -->
+
+      <a
+        href="/"
+        class="
+          text-lg
+          font-bold
+          tracking-wide
+          text-white
+        "
+      >
+        <span class="text-red-600">Cinematic</span> Hub
+      </a>
+
+      <!-- Desktop Navigation -->
+
+      <div
+        class="
+          hidden
+          items-center
+          gap-8
+          md:flex
+        "
+      >
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="
+                text-sm
+                font-medium
+                text-gray-300
+                transition-colors
+                duration-200
+                hover:text-red-500
+              "
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <MobileMenu />
+    </nav>
+  </Container>
+</header>

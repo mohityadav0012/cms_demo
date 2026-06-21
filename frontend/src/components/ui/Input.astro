@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: string;
+  type?: string;
+  value?: string;
+  placeholder?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  name,
+  type = "text",
+  value = "",
+  placeholder = "",
+  label,
+  class: className = "",
+} = Astro.props;
+---
+
+<label class={`block ${className}`}>
+  {
+    label && (
+      <span class="mb-2 block text-sm font-medium text-gray-300">
+        {label}
+      </span>
+    )
+  }
+  <input
+    name={name}
+    type={type}
+    value={value}
+    placeholder={placeholder}
+    class="
+      w-full
+      rounded-lg
+      border
+      border-white/10
+      bg-white/5
+      px-4
+      py-3
+      text-sm
+      text-white
+      placeholder:text-gray-500
+      outline-none
+      transition
+      focus:border-red-500
+      focus:ring-2
+      focus:ring-red-500/30
+    "
+  />
+</label>
