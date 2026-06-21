@@ -1,0 +1,109 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import Container from "../../components/ui/Container.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import Input from "../../components/ui/Input.astro";
+import ProjectGrid from "../../components/project/ProjectGrid.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import {
+  getFilteredProjects,
+  getGenres,
+} from "../../services/strapi";
+
+export const prerender = false;
+
+const genre =
+  Astro.url.searchParams.get("genre") ?? "";
+const search =
+  Astro.url.searchParams.get("search") ?? "";
+const sort =
+  Astro.url.searchParams.get("sort") ?? "releaseDate:desc";
+
+const [projectResponse, genreResponse] =
+  await Promise.all([
+    getFilteredProjects(
+      genre || undefined,
+      search || undefined,
+      sort
+    ),
+    getGenres(),
+  ]);
+
+const projects = projectResponse.data ?? [];
+const genres = genreResponse.data ?? [];
+const hasFilters = Boolean(genre || search);
+---
+
+<MainLayout
+  title="Explore"
+  description="Search, filter, and sort cinematic projects with server-rendered Strapi results."
+>
+  <Container class="py-14 sm:py-20">
+    <SectionHeading
+      eyebrow="Discovery"
+      title="Explore Projects"
+      description="Server-rendered discovery with search, genre filtering, sorting, and empty states."
+    />
+
+    <form
+      method="get"
+      class="mb-8 grid gap-3 rounded-xl border border-white/10 bg-[#121212] p-4 lg:grid-cols-[1fr_220px_220px_auto]"
+    >
+      <Input
+        name="search"
+        value={search}
+        placeholder="Search by project title"
+        label="Search"
+      />
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-gray-300">Genre</span>
+        <select
+          name="genre"
+          class="w-full rounded-lg border border-white/10 bg-[#0B0B0B] px-4 py-3 text-sm text-white outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30"
+        >
+          <option value="">All genres</option>
+          {
+            genres.map((item) => (
+              <option value={item.slug} selected={item.slug === genre}>
+                {item.name}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-sm font-medium text-gray-300">Sort</span>
+        <select
+          name="sort"
+          class="w-full rounded-lg border border-white/10 bg-[#0B0B0B] px-4 py-3 text-sm text-white outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30"
+        >
+          <option value="releaseDate:desc" selected={sort === "releaseDate:desc"}>Newest release</option>
+          <option value="releaseDate:asc" selected={sort === "releaseDate:asc"}>Oldest release</option>
+          <option value="title:asc" selected={sort === "title:asc"}>Title A-Z</option>
+          <option value="title:desc" selected={sort === "title:desc"}>Title Z-A</option>
+        </select>
+      </label>
+
+      <div class="flex items-end gap-2">
+        <Button type="submit">Search</Button>
+        <Button href="/explore" variant="secondary">Reset</Button>
+      </div>
+    </form>
+
+    {
+      projects.length > 0 ? (
+        <ProjectGrid projects={projects} />
+      ) : (
+        <EmptyState
+          title={hasFilters ? "No results for these filters" : "No projects published yet"}
+          description={hasFilters ? "Try a broader search, another genre, or reset all filters." : "Publish projects in Strapi to populate discovery."}
+          actionHref="/explore"
+          actionLabel="Reset discovery"
+        />
+      )
+    }
+  </Container>
+</MainLayout>
