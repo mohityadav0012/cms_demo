@@ -1,0 +1,122 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Container from "../components/ui/Container.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ProjectGrid from "../components/project/ProjectGrid.astro";
+import CreatorGrid from "../components/creator/CreatorGrid.astro";
+import GenreGrid from "../components/genre/GenreGrid.astro";
+import ProjectHero from "../components/project/ProjectHero.astro";
+import {
+  getCreators,
+  getGenres,
+  getProjects,
+} from "../services/strapi";
+import { getImageUrl } from "../utils/getImageUrl";
+
+const [projectResponse, creatorResponse, genreResponse] =
+  await Promise.all([
+    getProjects(),
+    getCreators(),
+    getGenres(),
+  ]);
+
+const projects = projectResponse.data ?? [];
+const creators = creatorResponse.data ?? [];
+const genres = genreResponse.data ?? [];
+const heroProject = projects[0];
+const featuredProjects = projects.slice(0, 5);
+const recentlyAdded = [...projects]
+  .sort(
+    (a, b) =>
+      new Date(b.createdAt).getTime() -
+      new Date(a.createdAt).getTime()
+  )
+  .slice(0, 5);
+const ogImage = getImageUrl(heroProject?.coverImage);
+---
+
+<MainLayout
+  title="Cinematic Creator Hub"
+  description="Discover cinematic projects, creators, genres, trailers, and rich media stories powered by Strapi."
+  image={ogImage}
+>
+  {
+    heroProject ? (
+      <ProjectHero project={heroProject} />
+    ) : (
+      <section class="bg-[#121212]">
+        <Container class="py-28">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+            Cinematic Discovery
+          </p>
+          <h1 class="mt-4 max-w-3xl text-5xl font-black text-white">
+            Build a visual-first catalog for films, creators, and genres.
+          </h1>
+          <div class="mt-8 flex gap-3">
+            <Button href="/explore">Explore</Button>
+            <Button href="/projects" variant="secondary">Browse Projects</Button>
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <Container class="section-padding">
+    <SectionHeading
+      eyebrow="Featured"
+      title="Featured Projects"
+      description="A curated shelf of cinematic work with immersive artwork and rich metadata."
+      actionHref="/projects"
+      actionLabel="View all projects"
+    />
+    <ProjectGrid projects={featuredProjects} />
+  </Container>
+
+  <Container class="section-padding pt-0">
+    <SectionHeading
+      eyebrow="Talent"
+      title="Featured Creators"
+      description="Discover the people connected to each production."
+      actionHref="/creators"
+      actionLabel="View creators"
+    />
+    <CreatorGrid creators={creators.slice(0, 4)} />
+  </Container>
+
+  <Container class="section-padding pt-0">
+    <SectionHeading
+      eyebrow="Browse"
+      title="Popular Genres"
+      description="Jump into genre collections built from Strapi relationships."
+      actionHref="/genres"
+      actionLabel="View genres"
+    />
+    <GenreGrid genres={genres.slice(0, 6)} />
+  </Container>
+
+  <Container class="section-padding pt-0">
+    <SectionHeading
+      eyebrow="New"
+      title="Recently Added"
+      description="The newest projects published to the platform."
+    />
+    <ProjectGrid projects={recentlyAdded} />
+  </Container>
+
+  <section class="border-y border-white/10 bg-[#121212]">
+    <Container class="py-16 text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+        Creator Showcase Platform
+      </p>
+      <h2 class="mx-auto mt-4 max-w-3xl text-3xl font-black text-white sm:text-5xl">
+        Explore films, creators, and visual stories from one cinematic hub.
+      </h2>
+      <div class="mt-8 flex justify-center gap-3">
+        <Button href="/explore" size="lg">Start Exploring</Button>
+        <Button href="/genres" variant="secondary" size="lg">Browse Genres</Button>
+      </div>
+    </Container>
+  </section>
+</MainLayout>
+

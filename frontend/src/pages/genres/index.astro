@@ -1,0 +1,24 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Container from "../../components/ui/Container.astro";
+import GenreGrid from "../../components/genre/GenreGrid.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import { getGenres } from "../../services/strapi";
+
+const response = await getGenres();
+const genres = response.data ?? [];
+---
+
+<MainLayout
+  title="Genres"
+  description="Browse cinematic genres and discover projects grouped by category."
+>
+  <Container class="py-14 sm:py-20">
+    <SectionHeading
+      eyebrow="Browse"
+      title="Genres"
+      description="Genre collections are powered by Strapi relationships and reusable cards."
+    />
+    <GenreGrid genres={genres} />
+  </Container>
+</MainLayout>

@@ -1,0 +1,65 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Container from "../../components/ui/Container.astro";
+import CreatorHero from "../../components/creator/CreatorHero.astro";
+import ProjectGrid from "../../components/project/ProjectGrid.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import {
+  getCreatorById,
+  getCreators,
+} from "../../services/strapi";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const response = await getCreators();
+
+  return response.data.map((creator) => ({
+    params: {
+      slug: String(creator.id),
+    },
+  }));
+}
+
+const id = Astro.params.slug!;
+const creator = await getCreatorById(id);
+
+if (!creator) {
+  return Astro.redirect("/creators");
+}
+
+const projects = creator.projects ?? [];
+const ogImage =
+  getImageUrl(creator.avatar) ??
+  getImageUrl(projects[0]?.coverImage);
+---
+
+<MainLayout
+  title={creator.name}
+  description={`${creator.name} creator profile and associated cinematic projects.`}
+  image={ogImage}
+>
+  <CreatorHero creator={creator} />
+
+  <Container class="section-padding">
+    <div class="grid gap-10 lg:grid-cols-[320px_1fr]">
+      <aside class="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+          Biography
+        </p>
+        <p class="mt-4 text-sm leading-7 text-gray-300">
+          Biography content is managed in Strapi Blocks and can be rendered with a dedicated block renderer as the CMS model expands.
+        </p>
+      </aside>
+
+      <section>
+        <SectionHeading
+          title="Associated Projects"
+          description="Projects connected through the creator relationship."
+        />
+        <ProjectGrid projects={projects} />
+      </section>
+    </div>
+  </Container>
+</MainLayout>

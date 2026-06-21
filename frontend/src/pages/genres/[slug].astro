@@ -1,0 +1,49 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Container from "../../components/ui/Container.astro";
+import GenreHero from "../../components/genre/GenreHero.astro";
+import ProjectGrid from "../../components/project/ProjectGrid.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import {
+  getGenreBySlug,
+  getGenres,
+} from "../../services/strapi";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const response = await getGenres();
+
+  return response.data.map((genre) => ({
+    params: {
+      slug: genre.slug,
+    },
+  }));
+}
+
+const slug = Astro.params.slug!;
+const genre = await getGenreBySlug(slug);
+
+if (!genre) {
+  return Astro.redirect("/genres");
+}
+
+const projects = genre.projects ?? [];
+const ogImage = getImageUrl(projects[0]?.coverImage);
+---
+
+<MainLayout
+  title={`${genre.name} Projects`}
+  description={`Discover cinematic projects in the ${genre.name} genre.`}
+  image={ogImage}
+>
+  <GenreHero genre={genre} />
+  <Container class="section-padding">
+    <SectionHeading
+      title={`Projects in ${genre.name}`}
+      description="All published projects connected to this genre."
+    />
+    <ProjectGrid projects={projects} />
+  </Container>
+</MainLayout>
