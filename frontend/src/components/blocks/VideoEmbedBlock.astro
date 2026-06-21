@@ -1,0 +1,27 @@
+---
+import VideoOverlay
+from "../islands/VideoOverlay";
+
+interface Props {
+  platform: string;
+  embedId: string;
+  caption: string;
+}
+
+const {
+  platform,
+  embedId,
+  caption,
+} = Astro.props;
+
+---
+
+<div class="mt-6">
+  <div class="overflow-hidden rounded-xl border border-white/10 bg-[#121212] p-4">
+  <VideoOverlay
+    embedId={embedId}
+    caption={caption}
+    client:visible
+  />
+  </div>
+</div>

@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import type { Media } from "../../types/media";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  columns: number;
+  images?: Media[] | null;
+}
+
+const { columns } =
+  Astro.props;
+const images = Astro.props.images ?? [];
+
+const gridClass =
+  columns >= 3
+    ? "md:grid-cols-3"
+    : "md:grid-cols-2";
+---
+
+<div class={`grid gap-4 ${gridClass}`}>
+  {
+    images.length > 0 ? (
+      images.map((image) => {
+        const imageUrl = getImageUrl(image, "medium");
+
+        return imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={image.alternativeText ?? image.name}
+            width={640}
+            height={420}
+            class="aspect-[4/3] rounded-lg object-cover"
+          />
+        ) : null;
+      })
+    ) : (
+      <div class="rounded-xl border border-dashed border-white/15 bg-white/[0.03] p-8 text-sm text-gray-400">
+        Gallery images can be attached from the Strapi dynamic zone.
+      </div>
+    )
+  }
+</div>
