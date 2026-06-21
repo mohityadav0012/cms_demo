@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import Container from "../ui/Container.astro";
+import type { Creator } from "../../types/creator";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  creator: Creator;
+}
+
+const { creator } = Astro.props;
+const imageUrl =
+  getImageUrl(creator.avatar) ??
+  getImageUrl(creator.projects?.[0]?.coverImage);
+---
+
+<section class="relative overflow-hidden border-b border-white/10 bg-[#121212]">
+  {
+    imageUrl && (
+      <Image
+        src={imageUrl}
+        alt={`${creator.name} hero image`}
+        width={1400}
+        height={700}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover opacity-30 blur-sm"
+      />
+    )
+  }
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-black/70 to-black/60"></div>
+  <Container class="relative z-10 py-24 sm:py-32">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+        Creator
+      </p>
+      <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">
+        {creator.name}
+      </h1>
+      <p class="mt-5 max-w-xl text-gray-300">
+        {creator.projects?.length ?? 0} associated projects in the cinematic catalog.
+      </p>
+    </div>
+  </Container>
+</section>

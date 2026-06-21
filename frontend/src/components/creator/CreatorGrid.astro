@@ -1,0 +1,27 @@
+---
+import EmptyState from "../ui/EmptyState.astro";
+import CreatorCard from "./CreatorCard.astro";
+import type { Creator } from "../../types/creator";
+
+interface Props {
+  creators?: Creator[] | null;
+}
+
+const { creators: creatorItems } = Astro.props;
+const creators = creatorItems ?? [];
+---
+
+{
+  creators.length > 0 ? (
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {creators.map((creator) => (
+        <CreatorCard creator={creator} />
+      ))}
+    </div>
+  ) : (
+    <EmptyState
+      title="No creators found"
+      description="Creators will appear here after they are published in Strapi."
+    />
+  )
+}

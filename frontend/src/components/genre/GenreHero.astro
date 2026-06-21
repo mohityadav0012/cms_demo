@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import Container from "../ui/Container.astro";
+import type { Genre } from "../../types/genre";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  genre: Genre;
+}
+
+const { genre } = Astro.props;
+const imageUrl = getImageUrl(genre.projects?.[0]?.coverImage);
+---
+
+<section class="relative overflow-hidden bg-[#121212]">
+  {
+    imageUrl ? (
+      <Image
+        src={imageUrl}
+        alt={`${genre.name} projects`}
+        width={1400}
+        height={700}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover opacity-40"
+      />
+    ) : (
+      <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-red-950/40" />
+    )
+  }
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-black/60 to-black/40"></div>
+  <Container class="relative z-10 py-24 sm:py-32">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
+      Genre
+    </p>
+    <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">
+      {genre.name}
+    </h1>
+    <p class="mt-5 max-w-xl text-gray-300">
+      Browse {genre.projects?.length ?? 0} cinematic projects in this collection.
+    </p>
+  </Container>
+</section>

@@ -1,0 +1,47 @@
+---
+import EmptyState from "../ui/EmptyState.astro";
+import ProjectCard from "./ProjectCard.astro";
+import type { Project } from "../../types/project";
+
+interface Props {
+  projects?: Project[] | null;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  class?: string;
+}
+
+const {
+  projects: projectItems,
+  emptyTitle = "No projects found",
+  emptyDescription = "Try another search or browse the full catalog.",
+  class: className = "",
+} = Astro.props;
+const projects = projectItems ?? [];
+---
+
+{
+  projects.length > 0 ? (
+    <div
+      class={`
+        grid
+        grid-cols-2
+        gap-4
+        sm:grid-cols-3
+        lg:grid-cols-4
+        xl:grid-cols-5
+        ${className}
+      `}
+    >
+      {projects.map((project, index) => (
+        <ProjectCard project={project} priority={index < 2} />
+      ))}
+    </div>
+  ) : (
+    <EmptyState
+      title={emptyTitle}
+      description={emptyDescription}
+      actionHref="/explore"
+      actionLabel="Explore catalog"
+    />
+  )
+}

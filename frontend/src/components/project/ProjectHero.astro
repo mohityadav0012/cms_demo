@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import ProjectMeta from "./ProjectMeta.astro";
+import type { Project } from "../../types/project";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  project: Project;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const imageUrl = getImageUrl(project.coverImage);
+const alt =
+  project.coverImage?.alternativeText ??
+  `${project.title} cover image`;
+const videoBlock = project.pageBuilder?.find(
+  (block) => block.__component === "media-blocks.video-embed"
+);
+---
+
+<section class={`relative overflow-hidden ${compact ? "min-h-[420px]" : "min-h-[640px]"}`}>
+  {
+    imageUrl ? (
+      <Image
+        src={imageUrl}
+        alt={alt}
+        width={1600}
+        height={900}
+        loading="eager"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    ) : (
+      <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-red-950/40" />
+    )
+  }
+  <div class="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-black/40"></div>
+
+  <Container class="relative z-10 flex min-h-[inherit] items-end pb-14 pt-32">
+    <div class="max-w-3xl">
+      {
+        project.genre?.name && (
+          <Badge href={`/genres/${project.genre.slug}`}>
+            {project.genre.name}
+          </Badge>
+        )
+      }
+      <h1 class="mt-5 text-4xl font-black leading-none text-white sm:text-6xl lg:text-7xl">
+        {project.title}
+      </h1>
+      <div class="mt-6 max-w-2xl">
+        <ProjectMeta project={project} />
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {
+          videoBlock?.__component === "media-blocks.video-embed" && (
+            <Button href="#trailer" size="lg">
+              Watch Trailer
+            </Button>
+          )
+        }
+        <Button href="/explore" variant="secondary" size="lg">
+          Explore More
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

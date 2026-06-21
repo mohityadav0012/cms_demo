@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import Badge from "../ui/Badge.astro";
+import type { Project } from "../../types/project";
+import { formatDate } from "../../utils/formatDate";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  project: Project;
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+const imageUrl = getImageUrl(project.coverImage, "medium");
+const alt =
+  project.coverImage?.alternativeText ??
+  `${project.title} cover image`;
+---
+
+<article
+  class="
+    group
+    overflow-hidden
+    rounded-lg
+    bg-[#1A1A1A]
+    shadow-card
+    transition
+    duration-300
+    hover:-translate-y-1
+    hover:shadow-hover
+  "
+>
+  <a href={`/projects/${project.slug}`} class="block">
+    <div class="relative aspect-[2/3] overflow-hidden bg-[#121212]">
+      {
+        imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={alt}
+            width={520}
+            height={780}
+            loading={priority ? "eager" : "lazy"}
+            class="
+              h-full
+              w-full
+              object-cover
+              transition
+              duration-500
+              group-hover:scale-105
+            "
+          />
+        ) : (
+          <div class="h-full w-full bg-gradient-to-br from-zinc-800 to-black" />
+        )
+      }
+
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent opacity-90"></div>
+
+      <div class="absolute inset-x-0 bottom-0 p-4">
+        {
+          project.genre?.name && (
+            <Badge href={`/genres/${project.genre.slug}`}>
+              {project.genre.name}
+            </Badge>
+          )
+        }
+        <h3 class="mt-3 line-clamp-2 text-lg font-bold leading-tight text-white">
+          {project.title}
+        </h3>
+        <p class="mt-1 text-sm text-gray-300">
+          {formatDate(project.releaseDate)}
+        </p>
+      </div>
+    </div>
+  </a>
+</article>

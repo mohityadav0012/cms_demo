@@ -1,0 +1,27 @@
+---
+import EmptyState from "../ui/EmptyState.astro";
+import GenreCard from "./GenreCard.astro";
+import type { Genre } from "../../types/genre";
+
+interface Props {
+  genres?: Genre[] | null;
+}
+
+const { genres: genreItems } = Astro.props;
+const genres = genreItems ?? [];
+---
+
+{
+  genres.length > 0 ? (
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {genres.map((genre) => (
+        <GenreCard genre={genre} />
+      ))}
+    </div>
+  ) : (
+    <EmptyState
+      title="No genres found"
+      description="Genres will appear here after they are published in Strapi."
+    />
+  )
+}

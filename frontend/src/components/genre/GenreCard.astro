@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import type { Genre } from "../../types/genre";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  genre: Genre;
+}
+
+const { genre } = Astro.props;
+const imageUrl = getImageUrl(genre.projects?.[0]?.coverImage, "medium");
+const projectCount = genre.projects?.length ?? 0;
+---
+
+<article
+  class="
+    group
+    overflow-hidden
+    rounded-lg
+    border
+    border-white/10
+    bg-[#1A1A1A]
+    transition
+    duration-300
+    hover:-translate-y-1
+    hover:border-red-500/50
+    hover:shadow-hover
+  "
+>
+  <a href={`/genres/${genre.slug}`} class="block">
+    <div class="relative aspect-[16/10] overflow-hidden bg-[#121212]">
+      {
+        imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={`${genre.name} genre cover`}
+            width={640}
+            height={400}
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div class="h-full w-full bg-gradient-to-br from-zinc-800 via-black to-red-950/50" />
+        )
+      }
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5">
+        <h3 class="text-2xl font-black text-white">
+          {genre.name}
+        </h3>
+        <p class="mt-1 text-sm text-gray-300">
+          {projectCount} {projectCount === 1 ? "project" : "projects"}
+        </p>
+      </div>
+    </div>
+  </a>
+</article>

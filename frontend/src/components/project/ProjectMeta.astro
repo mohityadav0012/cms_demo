@@ -1,0 +1,39 @@
+---
+import Badge from "../ui/Badge.astro";
+import type { Project } from "../../types/project";
+import { formatDate } from "../../utils/formatDate";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const creatorCount = project.castAndcrew?.length ?? 0;
+---
+
+<dl class="grid gap-4 text-sm text-gray-300 sm:grid-cols-3">
+  <div>
+    <dt class="text-xs uppercase tracking-wide text-gray-500">Release</dt>
+    <dd class="mt-1 font-medium text-white">{formatDate(project.releaseDate)}</dd>
+  </div>
+  <div>
+    <dt class="text-xs uppercase tracking-wide text-gray-500">Genre</dt>
+    <dd class="mt-1">
+      {
+        project.genre ? (
+          <Badge href={`/genres/${project.genre.slug}`}>
+            {project.genre.name}
+          </Badge>
+        ) : (
+          "Uncategorized"
+        )
+      }
+    </dd>
+  </div>
+  <div>
+    <dt class="text-xs uppercase tracking-wide text-gray-500">Creators</dt>
+    <dd class="mt-1 font-medium text-white">
+      {creatorCount} {creatorCount === 1 ? "creator" : "creators"}
+    </dd>
+  </div>
+</dl>

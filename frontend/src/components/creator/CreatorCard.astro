@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import type { Creator } from "../../types/creator";
+import { getImageUrl } from "../../utils/getImageUrl";
+
+interface Props {
+  creator: Creator;
+}
+
+const { creator } = Astro.props;
+const imageUrl =
+  getImageUrl(creator.avatar, "small") ??
+  getImageUrl(creator.projects?.[0]?.coverImage, "small");
+const projectCount = creator.projects?.length ?? 0;
+---
+
+<article
+  class="
+    group
+    overflow-hidden
+    rounded-lg
+    border
+    border-white/10
+    bg-[#1A1A1A]
+    transition
+    duration-300
+    hover:-translate-y-1
+    hover:border-red-500/50
+    hover:shadow-hover
+  "
+>
+  <a href={`/creators/${creator.id}`} class="block p-4">
+    <div class="aspect-square overflow-hidden rounded-lg bg-[#121212]">
+      {
+        imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={`${creator.name} portrait`}
+            width={420}
+            height={420}
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-800 to-black text-4xl font-black text-white">
+            {creator.name.charAt(0)}
+          </div>
+        )
+      }
+    </div>
+    <h3 class="mt-4 text-lg font-bold text-white">
+      {creator.name}
+    </h3>
+    <p class="mt-1 text-sm text-gray-400">
+      {projectCount} {projectCount === 1 ? "project" : "projects"}
+    </p>
+  </a>
+</article>

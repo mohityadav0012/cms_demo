@@ -1,0 +1,12 @@
+---
+import CreatorGrid from "./CreatorGrid.astro";
+import type { Creator } from "../../types/creator";
+
+interface Props {
+  creators: Creator[];
+}
+
+const { creators } = Astro.props;
+---
+
+<CreatorGrid creators={creators} />
